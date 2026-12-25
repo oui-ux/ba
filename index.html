@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Will you go out with me?</title>
-<meta name="claude:search" content="A playful date invitation page asking “Will you go out with me?” with two yes buttons. Tapping one copies a reply and opens a Messenger chat to send it.">
+<meta name="claude:search" content="A playful date invitation page asking “Will you go out with me?” with two yes buttons. Tapping one sends the page’s owner an email saying yes.">
 <link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;800&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#ffd9e3;--ink:#4a0d2c;--hot:#d6135c;--card:#fff}
@@ -48,11 +48,11 @@ btns.forEach(function(b){
       headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({_subject:'She said YES! 💖',message:'She said yes! She tapped “'+b.textContent+'” on your page.'})
     }).then(function(r){return r.json()}).then(function(d){
-      if(String(d.success)!=='true')throw 0;
+      if(String(d.success)!=='true')throw new Error(d.message);
       show('Yay! 🥰 I’ve been told you said yes.');
-    }).catch(function(){
+    }).catch(function(e){
       btns.forEach(function(x){x.disabled=false});
-      show('That didn’t send. Please tap Yes again, or message me directly.');
+      show('That didn’t send. Please tap Yes again, or message me directly. (Reason: '+e.message+')');
     });
   });
 });
