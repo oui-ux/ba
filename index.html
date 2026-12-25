@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Will you go out with me?</title>
+<meta name="claude:search" content="A playful date invitation page asking “Will you go out with me?” with two yes buttons. Tapping one copies a reply and opens a Messenger chat to send it.">
+<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#ffd9e3;--ink:#4a0d2c;--hot:#d6135c;--card:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#35081f;--ink:#ffe3ec;--hot:#ff5c93;--card:#4d1230}}
+:root[data-theme="dark"]{--bg:#35081f;--ink:#ffe3ec;--hot:#ff5c93;--card:#4d1230}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 1.1rem/1.5 "Shantell Sans",cursive;display:grid;place-items:center;text-align:center;padding:1.5rem}
+main{max-width:30rem}
+.heart{font-size:5rem;line-height:1}
+h1{font-size:clamp(2.2rem,10vw,3.6rem);line-height:1.1;margin:1rem 0 2rem}
+.row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn{font-family:inherit;cursor:pointer;min-width:8.5rem;padding:.8rem 1.5rem;border-radius:3rem;border:3px solid var(--hot);font-size:1.6rem;font-weight:800;text-decoration:none;background:var(--hot);color:var(--card)}
+.btn+.btn{background:var(--card);color:var(--hot)}
+.btn:hover{transform:rotate(-3deg) scale(1.06)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#done{display:none;background:var(--card);padding:1.25rem;border-radius:1rem;margin-top:2rem}
+#done a{color:var(--hot);font-weight:800}
+</style>
+</head>
+<body>
+<main>
+  <div class="heart" aria-hidden="true">💌</div>
+  <h1>Will you go out with me?</h1>
+  <div class="row">
+    <button class="btn" type="button">Yes</button>
+    <button class="btn" type="button">Yes!</button>
+  </div>
+  <div id="done" role="status"></div>
+</main>
+<script>
+var box=document.getElementById('done'),btns=document.querySelectorAll('.btn');
+function show(t){box.style.display='block';box.textContent=t}
+btns.forEach(function(b){
+  b.addEventListener('click',function(){
+    btns.forEach(function(x){x.disabled=true});
+    show('Sending your yes…');
+    fetch('https://formsubmit.co/ajax/reinier.jan.s.castillo@gmail.com',{
+      method:'POST',
+      headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({_subject:'She said YES! 💖',message:'She said yes! She tapped “'+b.textContent+'” on your page.'})
+    }).then(function(r){return r.json()}).then(function(d){
+      if(String(d.success)!=='true')throw 0;
+      show('Yay! 🥰 I’ve been told you said yes.');
+    }).catch(function(){
+      btns.forEach(function(x){x.disabled=false});
+      show('That didn’t send. Please tap Yes again, or message me directly.');
+    });
+  });
+});
+</script>
+</body>
+</html>
